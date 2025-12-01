@@ -23,7 +23,8 @@ import {
   Paper,
   Checkbox,
   Divider,
-  Grid
+  Snackbar,
+  Alert
 } from '@mui/material';
 
 const MainSystem = () => {
@@ -35,18 +36,162 @@ const MainSystem = () => {
   const [displayType, setDisplayType] = useState('settsu_no');
   const [displayCount, setDisplayCount] = useState('50');
 
-  // 表格数据（示例）
+  // 弹出消息状态
+  const [snackbar, setSnackbar] = useState({
+    open: false,
+    message: ''
+  });
+
+  // 按钮点击处理
+  const handleButtonClick = (buttonName) => {
+    setSnackbar({
+      open: true,
+      message: `${buttonName}が押下されました`
+    });
+  };
+
+  // 关闭消息
+  const handleSnackbarClose = () => {
+    setSnackbar({ ...snackbar, open: false });
+  };
+
+  // 表格数据（示例） - 24列
   const [tableData] = useState([
-    { id: 1, settsuNo: 'ST-2024-001', check: false, status: '未受付', te: '○', blank: '', data: '有', zu: '○', tenpu: '有', dai: '', tantosha: '山田太郎', kenmei: '試作品A設計変更', setsu: '技', sekkei: '佐藤花子', tel: '1234', gen: '' },
-    { id: 2, settsuNo: 'ST-2024-002', check: false, status: '作成中', te: '', blank: '', data: '有', zu: '', tenpu: '', dai: '大', tantosha: '鈴木一郎', kenmei: '新規部品試作依頼', setsu: '製', sekkei: '田中次郎', tel: '5678', gen: '○' },
-    { id: 3, settsuNo: 'ST-2024-003', check: false, status: '配信済', te: '○', blank: '', data: '', zu: '○', tenpu: '有', dai: '', tantosha: '高橋三郎', kenmei: '材料変更検討', setsu: '技', sekkei: '伊藤美咲', tel: '9012', gen: '' },
-    { id: 4, settsuNo: 'ST-2024-004', check: false, status: '再送済', te: '', blank: '', data: '有', zu: '', tenpu: '', dai: '', tantosha: '渡辺四郎', kenmei: '量産移行準備', setsu: '製', sekkei: '小林健太', tel: '3456', gen: '○' },
-    { id: 5, settsuNo: 'ST-2024-005', check: false, status: '未受付', te: '○', blank: '', data: '有', zu: '○', tenpu: '有', dai: '大', tantosha: '中村五郎', kenmei: '品質改善対応', setsu: '技', sekkei: '加藤裕子', tel: '7890', gen: '' },
+    {
+      id: 1,
+      settsuNo: 'ST-2024-001',
+      check: false,
+      status: '未受付',
+      haibiBushoCode: 'V2',
+      shisakuKinkyu: '★',
+      dataUmu: '有',
+      zumenMaisu: '3',
+      tenpuBesshiMaisu: '2',
+      oobanTenpuMaisu: '1',
+      haibaiTantosha: '山田太郎',
+      sekkeiTsuchiKenmei: '試作品A設計変更についての通知',
+      settanKa: '技術1課',
+      sekkeiTantosha: '佐藤花子',
+      tel: '1234',
+      genTantosha: '鈴木一郎',
+      shoriKekka: '完了',
+      memo: 'メモ内容1',
+      releaseDate: '2024/01/10',
+      uketsukeDate: '2024/01/11',
+      haishinDate: '2024/01/12',
+      saisouDate: '',
+      shoriNichiji: '2024/01/15 10:30',
+      hanVersion: 'A01'
+    },
+    {
+      id: 2,
+      settsuNo: 'ST-2024-002',
+      check: false,
+      status: '作成中',
+      haibiBushoCode: 'V3',
+      shisakuKinkyu: '',
+      dataUmu: '有',
+      zumenMaisu: '5',
+      tenpuBesshiMaisu: '0',
+      oobanTenpuMaisu: '0',
+      haibaiTantosha: '鈴木一郎',
+      sekkeiTsuchiKenmei: '新規部品試作依頼の件',
+      settanKa: '製造2課',
+      sekkeiTantosha: '田中次郎',
+      tel: '5678',
+      genTantosha: '高橋三郎',
+      shoriKekka: '処理中',
+      memo: '',
+      releaseDate: '2024/01/12',
+      uketsukeDate: '2024/01/13',
+      haishinDate: '',
+      saisouDate: '',
+      shoriNichiji: '',
+      hanVersion: 'A01'
+    },
+    {
+      id: 3,
+      settsuNo: 'ST-2024-003',
+      check: false,
+      status: '配信済',
+      haibiBushoCode: 'V2',
+      shisakuKinkyu: '★',
+      dataUmu: '',
+      zumenMaisu: '2',
+      tenpuBesshiMaisu: '1',
+      oobanTenpuMaisu: '0',
+      haibaiTantosha: '高橋三郎',
+      sekkeiTsuchiKenmei: '材料変更検討報告書',
+      settanKa: '技術1課',
+      sekkeiTantosha: '伊藤美咲',
+      tel: '9012',
+      genTantosha: '渡辺四郎',
+      shoriKekka: '完了',
+      memo: '重要案件',
+      releaseDate: '2024/01/08',
+      uketsukeDate: '2024/01/09',
+      haishinDate: '2024/01/10',
+      saisouDate: '',
+      shoriNichiji: '2024/01/11 14:20',
+      hanVersion: 'B02'
+    },
+    {
+      id: 4,
+      settsuNo: 'ST-2024-004',
+      check: false,
+      status: '再送済',
+      haibiBushoCode: 'V1',
+      shisakuKinkyu: '',
+      dataUmu: '有',
+      zumenMaisu: '1',
+      tenpuBesshiMaisu: '3',
+      oobanTenpuMaisu: '2',
+      haibaiTantosha: '渡辺四郎',
+      sekkeiTsuchiKenmei: '量産移行準備作業指示',
+      settanKa: '製造1課',
+      sekkeiTantosha: '小林健太',
+      tel: '3456',
+      genTantosha: '中村五郎',
+      shoriKekka: '再送完了',
+      memo: '再送対応済み',
+      releaseDate: '2024/01/05',
+      uketsukeDate: '2024/01/06',
+      haishinDate: '2024/01/07',
+      saisouDate: '2024/01/14',
+      shoriNichiji: '2024/01/14 16:45',
+      hanVersion: 'A01'
+    },
+    {
+      id: 5,
+      settsuNo: 'ST-2024-005',
+      check: false,
+      status: '未受付',
+      haibiBushoCode: 'V2',
+      shisakuKinkyu: '★',
+      dataUmu: '有',
+      zumenMaisu: '4',
+      tenpuBesshiMaisu: '2',
+      oobanTenpuMaisu: '1',
+      haibaiTantosha: '中村五郎',
+      sekkeiTsuchiKenmei: '品質改善対応についての依頼',
+      settanKa: '技術2課',
+      sekkeiTantosha: '加藤裕子',
+      tel: '7890',
+      genTantosha: '山田太郎',
+      shoriKekka: '',
+      memo: '優先対応',
+      releaseDate: '2024/01/15',
+      uketsukeDate: '',
+      haishinDate: '',
+      saisouDate: '',
+      shoriNichiji: '',
+      hanVersion: 'A01'
+    },
   ]);
 
   const totalCount = tableData.length;
 
-  // 按钮样式 - 日式业务系统风格
+  // 按钮样式
   const buttonStyle = {
     minWidth: 80,
     height: 32,
@@ -58,6 +203,9 @@ const MainSystem = () => {
     boxShadow: '1px 1px 2px rgba(0,0,0,0.2)',
     '&:hover': {
       backgroundColor: '#d8d8d8',
+    },
+    '&:active': {
+      boxShadow: 'inset 1px 1px 2px rgba(0,0,0,0.2)',
     },
     textTransform: 'none',
   };
@@ -71,10 +219,22 @@ const MainSystem = () => {
     },
   };
 
+  // 固定列宽度
+  const col1Width = 50;  // 項番
+  const col2Width = 110; // 設通No.
+  const fixedColumnsWidth = col1Width + col2Width;
+
   return (
-    <Box sx={{ display: 'flex', gap: 2, p: 2, backgroundColor: '#f0f0f0', minHeight: '100vh' }}>
+    <Box sx={{ 
+      display: 'flex', 
+      gap: 2, 
+      p: 2, 
+      backgroundColor: '#f0f0f0', 
+      height: '100vh',
+      overflow: 'hidden' // 防止整个页面滚动
+    }}>
       {/* 左侧 - 処理メニュー */}
-      <Card sx={{ width: 280, flexShrink: 0, borderRadius: 1 }}>
+      <Card sx={{ width: 280, flexShrink: 0, borderRadius: 1, overflow: 'auto' }}>
         <CardContent sx={{ p: 2 }}>
           {/* 标题 */}
           <Typography
@@ -270,6 +430,7 @@ const MainSystem = () => {
             fullWidth
             variant="contained"
             sx={primaryButtonStyle}
+            onClick={() => handleButtonClick('表示更新')}
           >
             表示更新
           </Button>
@@ -277,41 +438,56 @@ const MainSystem = () => {
       </Card>
 
       {/* 右侧 - 主内容区 */}
-      <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}>
+      <Box sx={{ 
+        flex: 1, 
+        display: 'flex', 
+        flexDirection: 'column', 
+        gap: 2, 
+        minWidth: 0,
+        overflow: 'hidden' // 防止右侧区域滚动
+      }}>
         {/* 标题栏 */}
-        <Card sx={{ borderRadius: 1 }}>
+        <Card sx={{ borderRadius: 1, flexShrink: 0 }}>
           <CardContent sx={{ py: 1.5, px: 2, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <Typography variant="h5" sx={{ fontWeight: 700, color: '#1976d2' }}>
               試作設通電子化システム
             </Typography>
-            <Button variant="outlined" size="small" sx={{ borderRadius: 1 }}>
+            <Button
+              variant="outlined"
+              size="small"
+              sx={{ borderRadius: 1 }}
+              onClick={() => handleButtonClick('Q&A')}
+            >
               Q&A
             </Button>
           </CardContent>
         </Card>
 
         {/* 操作按钮区域 */}
-        <Card sx={{ borderRadius: 1 }}>
+        <Card sx={{ borderRadius: 1, flexShrink: 0 }}>
           <CardContent sx={{ py: 1.5, px: 2 }}>
             {/* 第一行按钮 */}
             <Box sx={{ display: 'flex', gap: 1, mb: 1, flexWrap: 'wrap' }}>
-              <Button sx={buttonStyle}>受付</Button>
-              <Button sx={buttonStyle}>手配起動</Button>
-              <Button sx={buttonStyle}>2次配伝</Button>
-              <Button sx={buttonStyle}>作業指示</Button>
-              <Button sx={buttonStyle}>配信</Button>
-              <Button sx={buttonStyle}>転送</Button>
-              <Button sx={buttonStyle}>再送</Button>
-              <Button sx={buttonStyle}>同一設通</Button>
-              <Button sx={buttonStyle}>印刷画面</Button>
+              <Button sx={buttonStyle} onClick={() => handleButtonClick('受付')}>受付</Button>
+              <Button sx={buttonStyle} onClick={() => handleButtonClick('手配起動')}>手配起動</Button>
+              <Button sx={buttonStyle} onClick={() => handleButtonClick('2次配伝')}>2次配伝</Button>
+              <Button sx={buttonStyle} onClick={() => handleButtonClick('作業指示')}>作業指示</Button>
+              <Button sx={buttonStyle} onClick={() => handleButtonClick('配信')}>配信</Button>
+              <Button sx={buttonStyle} onClick={() => handleButtonClick('転送')}>転送</Button>
+              <Button sx={buttonStyle} onClick={() => handleButtonClick('再送')}>再送</Button>
+              <Button sx={buttonStyle} onClick={() => handleButtonClick('同一設通')}>同一設通</Button>
+              <Button sx={buttonStyle} onClick={() => handleButtonClick('印刷画面')}>印刷画面</Button>
             </Box>
             {/* 第二行按钮 */}
             <Box sx={{ display: 'flex', gap: 1, alignItems: 'center', flexWrap: 'wrap' }}>
-              <Button sx={buttonStyle}>増成</Button>
-              <Button sx={buttonStyle}>複写</Button>
-              <Button sx={buttonStyle}>移動</Button>
-              <Button sx={buttonStyle}>キャンセル</Button>
-              <Button sx={{ ...buttonStyle, backgroundColor: '#ffcccc', '&:hover': { backgroundColor: '#ffbbbb' } }}>
+              <Button sx={buttonStyle} onClick={() => handleButtonClick('増成')}>増成</Button>
+              <Button sx={buttonStyle} onClick={() => handleButtonClick('複写')}>複写</Button>
+              <Button sx={buttonStyle} onClick={() => handleButtonClick('移動')}>移動</Button>
+              <Button sx={buttonStyle} onClick={() => handleButtonClick('キャンセル')}>キャンセル</Button>
+              <Button
+                sx={{ ...buttonStyle, backgroundColor: '#ffcccc', '&:hover': { backgroundColor: '#ffbbbb' } }}
+                onClick={() => handleButtonClick('削除')}
+              >
                 削除
               </Button>
               <Typography variant="body2" sx={{ ml: 2, color: '#666' }}>
@@ -321,82 +497,218 @@ const MainSystem = () => {
           </CardContent>
         </Card>
 
-        {/* 数据表格 */}
-        <Card sx={{ flex: 1, borderRadius: 1, overflow: 'hidden' }}>
-          <TableContainer component={Paper} sx={{ maxHeight: 'calc(100vh - 350px)' }}>
-            <Table stickyHeader size="small">
-              <TableHead>
-                <TableRow>
-                  <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.75rem', py: 1, minWidth: 50 }}>項番</TableCell>
-                  <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.75rem', py: 1, minWidth: 100 }}>設通No.</TableCell>
-                  <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.75rem', py: 1, minWidth: 60 }} align="center">チェック</TableCell>
-                  <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.75rem', py: 1, minWidth: 70 }}>ステータス</TableCell>
-                  <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.75rem', py: 1, minWidth: 30 }} align="center">手</TableCell>
-                  <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.75rem', py: 1, minWidth: 30 }} align="center"></TableCell>
-                  <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.75rem', py: 1, minWidth: 40 }} align="center">データ</TableCell>
-                  <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.75rem', py: 1, minWidth: 30 }} align="center">図</TableCell>
-                  <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.75rem', py: 1, minWidth: 40 }} align="center">添付</TableCell>
-                  <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.75rem', py: 1, minWidth: 30 }} align="center">大</TableCell>
-                  <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.75rem', py: 1, minWidth: 80 }}>手配担当</TableCell>
-                  <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.75rem', py: 1, minWidth: 150 }}>設計通知件名</TableCell>
-                  <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.75rem', py: 1, minWidth: 30 }} align="center">設</TableCell>
-                  <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.75rem', py: 1, minWidth: 80 }}>設計担当者</TableCell>
-                  <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.75rem', py: 1, minWidth: 50 }}>TEL</TableCell>
-                  <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.75rem', py: 1, minWidth: 30 }} align="center">現</TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {tableData.map((row, index) => (
-                  <TableRow
-                    key={row.id}
-                    hover
-                    sx={{
-                      '&:nth-of-type(odd)': { backgroundColor: '#fafafa' },
-                      '&:hover': { backgroundColor: '#e3f2fd' }
-                    }}
-                  >
-                    <TableCell sx={{ fontSize: '0.75rem', py: 0.75 }}>{index + 1}</TableCell>
-                    <TableCell sx={{ fontSize: '0.75rem', py: 0.75, color: '#1976d2', cursor: 'pointer' }}>{row.settsuNo}</TableCell>
-                    <TableCell align="center" sx={{ py: 0.25 }}>
-                      <Checkbox size="small" sx={{ p: 0 }} />
-                    </TableCell>
-                    <TableCell sx={{ fontSize: '0.75rem', py: 0.75 }}>{row.status}</TableCell>
-                    <TableCell align="center" sx={{ fontSize: '0.75rem', py: 0.75 }}>{row.te}</TableCell>
-                    <TableCell align="center" sx={{ fontSize: '0.75rem', py: 0.75 }}>{row.blank}</TableCell>
-                    <TableCell align="center" sx={{ fontSize: '0.75rem', py: 0.75 }}>{row.data}</TableCell>
-                    <TableCell align="center" sx={{ fontSize: '0.75rem', py: 0.75 }}>{row.zu}</TableCell>
-                    <TableCell align="center" sx={{ fontSize: '0.75rem', py: 0.75 }}>{row.tenpu}</TableCell>
-                    <TableCell align="center" sx={{ fontSize: '0.75rem', py: 0.75, color: row.dai ? '#d32f2f' : 'inherit', fontWeight: row.dai ? 600 : 400 }}>{row.dai}</TableCell>
-                    <TableCell sx={{ fontSize: '0.75rem', py: 0.75 }}>{row.tantosha}</TableCell>
-                    <TableCell sx={{ fontSize: '0.75rem', py: 0.75 }}>{row.kenmei}</TableCell>
-                    <TableCell align="center" sx={{ fontSize: '0.75rem', py: 0.75 }}>{row.setsu}</TableCell>
-                    <TableCell sx={{ fontSize: '0.75rem', py: 0.75 }}>{row.sekkei}</TableCell>
-                    <TableCell sx={{ fontSize: '0.75rem', py: 0.75 }}>{row.tel}</TableCell>
-                    <TableCell align="center" sx={{ fontSize: '0.75rem', py: 0.75 }}>{row.gen}</TableCell>
+        {/* 数据表格 - 只有表格内部滚动 */}
+        <Card sx={{ 
+          flex: 1, 
+          borderRadius: 1, 
+          overflow: 'hidden',
+          display: 'flex',
+          flexDirection: 'column',
+          minHeight: 0 // 重要：允许flex子项收缩
+        }}>
+          <Box sx={{ 
+            flex: 1, 
+            overflow: 'hidden',
+            position: 'relative',
+            minHeight: 0
+          }}>
+            <TableContainer
+              sx={{
+                height: '100%',
+                overflow: 'auto', // 表格容器内部滚动
+                '&::-webkit-scrollbar': {
+                  height: 12,
+                  width: 12
+                },
+                '&::-webkit-scrollbar-track': {
+                  backgroundColor: '#f1f1f1'
+                },
+                '&::-webkit-scrollbar-thumb': {
+                  backgroundColor: '#888',
+                  borderRadius: 6,
+                  '&:hover': {
+                    backgroundColor: '#555'
+                  }
+                }
+              }}
+            >
+              <Table stickyHeader size="small" sx={{ minWidth: 2200 }}>
+                <TableHead>
+                  <TableRow>
+                    {/* 固定列 - 項番 */}
+                    <TableCell sx={{
+                      fontWeight: 600,
+                      backgroundColor: '#bbdefb',
+                      fontSize: '0.7rem',
+                      py: 0.75,
+                      px: 1,
+                      whiteSpace: 'nowrap',
+                      borderRight: '2px solid #1976d2',
+                      position: 'sticky',
+                      left: 0,
+                      top: 0,
+                      zIndex: 3,
+                      minWidth: col1Width,
+                      maxWidth: col1Width
+                    }}>項番</TableCell>
+                    {/* 固定列 - 設通No. */}
+                    <TableCell sx={{
+                      fontWeight: 600,
+                      backgroundColor: '#bbdefb',
+                      fontSize: '0.7rem',
+                      py: 0.75,
+                      px: 1,
+                      whiteSpace: 'nowrap',
+                      borderRight: '2px solid #1976d2',
+                      position: 'sticky',
+                      left: col1Width,
+                      top: 0,
+                      zIndex: 3,
+                      minWidth: col2Width,
+                      maxWidth: col2Width
+                    }}>設通No.</TableCell>
+                    {/* 可滚动列 */}
+                    <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.7rem', py: 0.75, px: 1, whiteSpace: 'nowrap', borderRight: '1px solid #ddd', minWidth: 60 }} align="center">チェック</TableCell>
+                    <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.7rem', py: 0.75, px: 1, whiteSpace: 'nowrap', borderRight: '1px solid #ddd', minWidth: 70 }}>ステータス</TableCell>
+                    <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.7rem', py: 0.75, px: 1, whiteSpace: 'nowrap', borderRight: '1px solid #ddd', minWidth: 100 }}>手配部署コード</TableCell>
+                    <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.7rem', py: 0.75, px: 1, whiteSpace: 'nowrap', borderRight: '1px solid #ddd', minWidth: 100 }} align="center">試作緊急マーク</TableCell>
+                    <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.7rem', py: 0.75, px: 1, whiteSpace: 'nowrap', borderRight: '1px solid #ddd', minWidth: 80 }} align="center">データ有無</TableCell>
+                    <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.7rem', py: 0.75, px: 1, whiteSpace: 'nowrap', borderRight: '1px solid #ddd', minWidth: 70 }} align="center">図面枚数</TableCell>
+                    <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.7rem', py: 0.75, px: 1, whiteSpace: 'nowrap', borderRight: '1px solid #ddd', minWidth: 100 }} align="center">添付別紙枚数</TableCell>
+                    <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.7rem', py: 0.75, px: 1, whiteSpace: 'nowrap', borderRight: '1px solid #ddd', minWidth: 120 }} align="center">大判添付別紙枚数</TableCell>
+                    <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.7rem', py: 0.75, px: 1, whiteSpace: 'nowrap', borderRight: '1px solid #ddd', minWidth: 90 }}>手配担当者</TableCell>
+                    <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.7rem', py: 0.75, px: 1, whiteSpace: 'nowrap', borderRight: '1px solid #ddd', minWidth: 200 }}>設計通知件名</TableCell>
+                    <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.7rem', py: 0.75, px: 1, whiteSpace: 'nowrap', borderRight: '1px solid #ddd', minWidth: 80 }}>設担課</TableCell>
+                    <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.7rem', py: 0.75, px: 1, whiteSpace: 'nowrap', borderRight: '1px solid #ddd', minWidth: 90 }}>設計担当者</TableCell>
+                    <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.7rem', py: 0.75, px: 1, whiteSpace: 'nowrap', borderRight: '1px solid #ddd', minWidth: 60 }}>TEL</TableCell>
+                    <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.7rem', py: 0.75, px: 1, whiteSpace: 'nowrap', borderRight: '1px solid #ddd', minWidth: 90 }}>現担当者</TableCell>
+                    <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.7rem', py: 0.75, px: 1, whiteSpace: 'nowrap', borderRight: '1px solid #ddd', minWidth: 80 }}>処理結果</TableCell>
+                    <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.7rem', py: 0.75, px: 1, whiteSpace: 'nowrap', borderRight: '1px solid #ddd', minWidth: 120 }}>メモ</TableCell>
+                    <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.7rem', py: 0.75, px: 1, whiteSpace: 'nowrap', borderRight: '1px solid #ddd', minWidth: 100 }}>リリース日</TableCell>
+                    <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.7rem', py: 0.75, px: 1, whiteSpace: 'nowrap', borderRight: '1px solid #ddd', minWidth: 90 }}>受付日</TableCell>
+                    <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.7rem', py: 0.75, px: 1, whiteSpace: 'nowrap', borderRight: '1px solid #ddd', minWidth: 90 }}>配信日</TableCell>
+                    <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.7rem', py: 0.75, px: 1, whiteSpace: 'nowrap', borderRight: '1px solid #ddd', minWidth: 90 }}>再送日</TableCell>
+                    <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.7rem', py: 0.75, px: 1, whiteSpace: 'nowrap', borderRight: '1px solid #ddd', minWidth: 130 }}>処理日時</TableCell>
+                    <TableCell sx={{ fontWeight: 600, backgroundColor: '#e3f2fd', fontSize: '0.7rem', py: 0.75, px: 1, whiteSpace: 'nowrap', minWidth: 60 }}>□版</TableCell>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </TableContainer>
+                </TableHead>
+                <TableBody>
+                  {tableData.map((row, index) => (
+                    <TableRow
+                      key={row.id}
+                      hover
+                      sx={{
+                        '&:nth-of-type(odd)': { backgroundColor: '#fafafa' },
+                        '&:hover': { backgroundColor: '#e3f2fd !important' },
+                        '&:hover td': { backgroundColor: '#e3f2fd !important' }
+                      }}
+                    >
+                      {/* 固定列 - 項番 */}
+                      <TableCell sx={{
+                        fontSize: '0.75rem',
+                        py: 0.5,
+                        px: 1,
+                        whiteSpace: 'nowrap',
+                        borderRight: '2px solid #1976d2',
+                        position: 'sticky',
+                        left: 0,
+                        zIndex: 1,
+                        backgroundColor: index % 2 === 0 ? '#fff' : '#fafafa',
+                        minWidth: col1Width,
+                        maxWidth: col1Width
+                      }}>
+                        {index + 1}
+                      </TableCell>
+                      {/* 固定列 - 設通No. */}
+                      <TableCell sx={{
+                        fontSize: '0.75rem',
+                        py: 0.5,
+                        px: 1,
+                        whiteSpace: 'nowrap',
+                        borderRight: '2px solid #1976d2',
+                        position: 'sticky',
+                        left: col1Width,
+                        zIndex: 1,
+                        backgroundColor: index % 2 === 0 ? '#fff' : '#fafafa',
+                        color: '#1976d2',
+                        cursor: 'pointer',
+                        fontWeight: 500,
+                        minWidth: col2Width,
+                        maxWidth: col2Width,
+                        '&:hover': {
+                          textDecoration: 'underline'
+                        }
+                      }}
+                        onClick={() => handleButtonClick(`設通No. ${row.settsuNo}`)}
+                      >
+                        {row.settsuNo}
+                      </TableCell>
+                      {/* 可滚动列 */}
+                      <TableCell align="center" sx={{ fontSize: '0.75rem', py: 0.25, px: 1, borderRight: '1px solid #eee' }}>
+                        <Checkbox size="small" sx={{ p: 0 }} />
+                      </TableCell>
+                      <TableCell sx={{ fontSize: '0.75rem', py: 0.5, px: 1, borderRight: '1px solid #eee' }}>{row.status}</TableCell>
+                      <TableCell sx={{ fontSize: '0.75rem', py: 0.5, px: 1, borderRight: '1px solid #eee' }}>{row.haibiBushoCode}</TableCell>
+                      <TableCell align="center" sx={{ fontSize: '0.75rem', py: 0.5, px: 1, borderRight: '1px solid #eee', color: '#d32f2f', fontWeight: 600 }}>{row.shisakuKinkyu}</TableCell>
+                      <TableCell align="center" sx={{ fontSize: '0.75rem', py: 0.5, px: 1, borderRight: '1px solid #eee' }}>{row.dataUmu}</TableCell>
+                      <TableCell align="center" sx={{ fontSize: '0.75rem', py: 0.5, px: 1, borderRight: '1px solid #eee' }}>{row.zumenMaisu}</TableCell>
+                      <TableCell align="center" sx={{ fontSize: '0.75rem', py: 0.5, px: 1, borderRight: '1px solid #eee' }}>{row.tenpuBesshiMaisu}</TableCell>
+                      <TableCell align="center" sx={{ fontSize: '0.75rem', py: 0.5, px: 1, borderRight: '1px solid #eee' }}>{row.oobanTenpuMaisu}</TableCell>
+                      <TableCell sx={{ fontSize: '0.75rem', py: 0.5, px: 1, borderRight: '1px solid #eee' }}>{row.haibaiTantosha}</TableCell>
+                      <TableCell sx={{ fontSize: '0.75rem', py: 0.5, px: 1, borderRight: '1px solid #eee' }}>{row.sekkeiTsuchiKenmei}</TableCell>
+                      <TableCell sx={{ fontSize: '0.75rem', py: 0.5, px: 1, borderRight: '1px solid #eee' }}>{row.settanKa}</TableCell>
+                      <TableCell sx={{ fontSize: '0.75rem', py: 0.5, px: 1, borderRight: '1px solid #eee' }}>{row.sekkeiTantosha}</TableCell>
+                      <TableCell sx={{ fontSize: '0.75rem', py: 0.5, px: 1, borderRight: '1px solid #eee' }}>{row.tel}</TableCell>
+                      <TableCell sx={{ fontSize: '0.75rem', py: 0.5, px: 1, borderRight: '1px solid #eee' }}>{row.genTantosha}</TableCell>
+                      <TableCell sx={{ fontSize: '0.75rem', py: 0.5, px: 1, borderRight: '1px solid #eee' }}>{row.shoriKekka}</TableCell>
+                      <TableCell sx={{ fontSize: '0.75rem', py: 0.5, px: 1, borderRight: '1px solid #eee' }}>{row.memo}</TableCell>
+                      <TableCell sx={{ fontSize: '0.75rem', py: 0.5, px: 1, borderRight: '1px solid #eee' }}>{row.releaseDate}</TableCell>
+                      <TableCell sx={{ fontSize: '0.75rem', py: 0.5, px: 1, borderRight: '1px solid #eee' }}>{row.uketsukeDate}</TableCell>
+                      <TableCell sx={{ fontSize: '0.75rem', py: 0.5, px: 1, borderRight: '1px solid #eee' }}>{row.haishinDate}</TableCell>
+                      <TableCell sx={{ fontSize: '0.75rem', py: 0.5, px: 1, borderRight: '1px solid #eee' }}>{row.saisouDate}</TableCell>
+                      <TableCell sx={{ fontSize: '0.75rem', py: 0.5, px: 1, borderRight: '1px solid #eee' }}>{row.shoriNichiji}</TableCell>
+                      <TableCell sx={{ fontSize: '0.75rem', py: 0.5, px: 1 }}>{row.hanVersion}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </TableContainer>
+          </Box>
         </Card>
 
         {/* 底部 - 件数和分页 */}
-        <Card sx={{ borderRadius: 1 }}>
+        <Card sx={{ borderRadius: 1, flexShrink: 0 }}>
           <CardContent sx={{ py: 1.5, px: 2, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <Typography variant="body2" sx={{ fontWeight: 500 }}>
               該当件数：<strong>{totalCount}</strong>件
             </Typography>
             <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
-              <Button size="small" sx={buttonStyle}>最初のページ</Button>
-              <Button size="small" sx={buttonStyle}>前へ</Button>
-              <Button size="small" sx={buttonStyle}>後へ</Button>
-              <Button size="small" sx={buttonStyle}>最後のページ</Button>
+              <Button size="small" sx={buttonStyle} onClick={() => handleButtonClick('最初のページ')}>最初のページ</Button>
+              <Button size="small" sx={buttonStyle} onClick={() => handleButtonClick('前へ')}>前へ</Button>
+              <Button size="small" sx={buttonStyle} onClick={() => handleButtonClick('後へ')}>後へ</Button>
+              <Button size="small" sx={buttonStyle} onClick={() => handleButtonClick('最後のページ')}>最後のページ</Button>
               <Box sx={{ width: 16 }} />
-              <Button size="small" sx={buttonStyle}>チェッククリア</Button>
+              <Button size="small" sx={buttonStyle} onClick={() => handleButtonClick('チェッククリア')}>チェッククリア</Button>
             </Box>
           </CardContent>
         </Card>
       </Box>
+
+      {/* 弹出消息 */}
+      <Snackbar
+        open={snackbar.open}
+        autoHideDuration={2000}
+        onClose={handleSnackbarClose}
+        anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+      >
+        <Alert
+          onClose={handleSnackbarClose}
+          severity="info"
+          sx={{ width: '100%' }}
+        >
+          {snackbar.message}
+        </Alert>
+      </Snackbar>
     </Box>
   );
 };
