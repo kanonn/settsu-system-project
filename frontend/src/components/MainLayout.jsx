@@ -275,7 +275,7 @@ const MainLayout = () => {
         </AppBar>
 
         {/* 页面内容 */}
-        <Box sx={{ flex: 1, overflow: 'auto' }}>
+        <Box sx={{ flex: 1, overflow: 'hidden' }}>
           <Outlet />
         </Box>
       </Box>

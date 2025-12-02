@@ -1,21 +1,115 @@
-# Dependencies
-node_modules/
+# =====================
+# Backend (Spring Boot)
+# =====================
 
-# Build
-dist/
-build/
+# Compiled class files
+backend/target/
+backend/*.class
+
+# Log files
+backend/*.log
+backend/logs/
+
+# Package files
+backend/*.jar
+backend/*.war
+backend/*.ear
+
+# Maven
+backend/.mvn/
+backend/mvnw
+backend/mvnw.cmd
+
+# Gradle
+backend/.gradle/
+backend/build/
+backend/gradlew
+backend/gradlew.bat
+
+# IDE - IntelliJ IDEA
+backend/.idea/
+backend/*.iml
+backend/*.iws
+backend/*.ipr
+backend/out/
+
+# IDE - Eclipse
+backend/.classpath
+backend/.project
+backend/.settings/
+backend/bin/
+
+# IDE - VS Code
+backend/.vscode/
+
+# =====================
+# Frontend (React/Vite)
+# =====================
+
+# Dependencies
+frontend/node_modules/
+
+# Build output
+frontend/dist/
+frontend/build/
+
+# Vite cache
+frontend/.vite/
+
+# Log files
+frontend/*.log
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/pnpm-debug.log*
+
+# IDE - VS Code
+frontend/.vscode/
+
+# IDE - IntelliJ IDEA
+frontend/.idea/
+
+# OS generated files
+frontend/.DS_Store
+frontend/Thumbs.db
+
+# Environment variables
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+
+# =====================
+# Common / Root
+# =====================
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
 
 # IDE
 .idea/
+.vscode/
 *.iml
+
+# Environment variables
+.env
+.env.local
+.env.*.local
 
 # Logs
 *.log
+logs/
 
-# OS
-.DS_Store
-Thumbs.db
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*~
 
-# Env
-.env
-.env.local
+# ZIP files (build artifacts)
+*.zip
